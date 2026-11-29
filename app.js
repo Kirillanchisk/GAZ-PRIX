@@ -12,16 +12,13 @@ const NOMINATIONS = [
     { id: "n1p15", name: "Urr Pradod", img: "img/Urr Pradod.jpg" }, { id: "n1p16", name: "Японский Петушара", img: "img/Японский Петушара.jpg" } ] },
 	
   { id: "n3", title: "Художник года", gallery: true, participants: [
-	{ id: "n3p1", name: "FifFifich", img: "img/FifFifich.jpg", works: ["img/arts/FifFifich1.jpg", "img/arts/FifFifich2.jpg", "img/arts/FifFifich3.jpg", "img/arts/FifFifich4.jpg", "img/arts/FifFifich5.jpg", "img/arts/FifFifich6.jpg"] }, 
+	{ id: "n3p1", name: "FifFifich", img: "img/FifFifich.jpg", works: ["img/arts/FifFifich1.webp", "img/arts/FifFifich2.webp", "img/arts/FifFifich3.webp", "img/arts/FifFifich4.webp", "img/arts/FifFifich5.webp", "img/arts/FifFifich6.webp"] }, 
 	{ id: "n3p2", name: "Dockronic", img: "img/Dockronic.jpg", works: ["img/arts/Dockronic1.webp", "img/arts/Dockronic2.webp"] }, 
 	{ id: "n3p3", name: "Linestars", img: "img/Linestars.jpg", works: ["img/arts/Linestars1.webp", "img/arts/Linestars2.webp", "img/arts/Linestars3.webp", "img/arts/Linestars4.webp", "img/arts/Linestars5.webp", "img/arts/Linestars6.webp"] }, 
 	{ id: "n3p4", name: "Luchok2334", img: "img/Luchok2334.jpg", works: ["img/arts/Luchok23341.webp", "img/arts/Luchok23342.webp", "img/arts/Luchok23343.webp", "img/arts/Luchok23344.webp", "img/arts/Luchok23345.webp", "img/arts/Luchok23346.webp"] },
-	{ id: "n3p5", name: "MalinKisel", img: "img/MalinKisel.jpg", works: ["img/arts/MalinKisel1.webp", "img/arts/MalinKisel2.webp", "img/arts/MalinKisel3.webp", "img/arts/MalinKisel4.webp"] }, 
-	{ id: "n3p6", name: "Packodoo", img: "img/Packodoo.jpg", works: ["img/arts/Packodoo1.webp", "img/arts/Packodoo2.webp", "img/arts/Packodoo3.webp", "img/arts/Packodoo4.webp", "img/arts/Packodoo5.webp", "img/arts/Packodoo6.webp"] }, 
-	{ id: "n3p7", name: "Red.vine23", img: "img/Red.vine23.jpg", works: ["img/arts/Red.vine231.webp", "img/arts/Red.vine232.webp", "img/arts/Red.vine233.webp", "img/arts/Red.vine234.webp", "img/arts/Red.vine235.webp", "img/arts/Red.vine236.webp"] },
-	{ id: "n3p8", name: "Ray-EMZ", img: "img/Ray-EMZ.jpg", works: ["img/arts/Ray-EMZ1.webp", "img/arts/Ray-EMZ2.webp", "img/arts/Ray-EMZ3.webp", "img/arts/Ray-EMZ4.webp", "img/arts/Ray-EMZ5.webp", "img/arts/Ray-EMZ6.webp"] }, 
-	{ id: "n3p9", name: "Rubave2200", img: "", works: ["img/arts/Rubave22001.webp", "img/arts/Rubave22002.webp", "img/arts/Rubave22003.webp", "img/arts/Rubave22004.webp", "img/arts/Rubave22005.webp", "img/arts/Rubave22006.webp"] }, 
-	{ id: "n3p10", name: "Тафф", img: "img/Тафф.jpg", works: ["img/arts/Тафф1.webp", "img/arts/Тафф2.webp", "img/arts/Тафф3.webp", "img/arts/Тафф4.webp", "img/arts/Тафф5.webp"] } ] },
+	{ id: "n3p5", name: "MalinKisel", img: "img/MalinKisel.jpg", works: [] }, { id: "n3p6", name: "Packodoo", img: "img/Packodoo.jpg", works: [] }, 
+	{ id: "n3p7", name: "Red.vine23", img: "img/Red.vine23.jpg", works: [] }, { id: "n3p8", name: "Ray-EMZ", img: "img/Ray-EMZ.jpg", works: [] }, 
+	{ id: "n3p9", name: "Rubave2200", img: "", works: [] }, { id: "n3p10", name: "Тафф", img: "img/Тафф.jpg", works: [] } ] },
 	
   { id: "n7", title: "Редактор года", participants: [
     { id: "n7p1", name: "Den4ikGDBS228", img: "img/Den4ikGDBS228.jpg" }, { id: "n7p2", name: "Dmitriy nuclear", img: "img/Dmitriy nuclear.jpg" },
@@ -133,7 +130,7 @@ document.body.appendChild(gal);
 $("gal-x").onclick = () => gal.close();
 gal.addEventListener("click", e => { if (e.target === gal) gal.close(); });
 
-const ZOOM_W = 2.2, ZOOM_H = 3, ZOOM_MS = 350;
+const ZOOM_W = 2.2, ZOOM_H = 3, ZOOM_MS = 350, HOLD_MS = 350;
 let zoom = null;
 function dropZoom() { if (zoom) { zoom.remove(); zoom = null; } }
 function closeZoom(z) {
@@ -172,9 +169,26 @@ $noms.addEventListener("click", e => {
   $("gal-b").innerHTML = list.length
     ? list.map(src => `<div class="art"><img src="${esc(src)}" alt="" loading="lazy"></div>`).join("")
     : "<p>Работ пока нет</p>";
+  const touchMode = matchMedia("(hover:none)").matches;
   $("gal-b").querySelectorAll(".art").forEach(a => {
-    a.addEventListener("mouseenter", () => openZoom(a));
-    a.addEventListener("mouseleave", ev => { if (zoom && ev.relatedTarget !== zoom) closeZoom(zoom); });
+    if (touchMode) {
+      let t = 0, x = 0, y = 0, held = false;
+      a.addEventListener("touchstart", ev => {
+        x = ev.touches[0].clientX; y = ev.touches[0].clientY; held = false;
+        clearTimeout(t); t = setTimeout(() => { held = true; openZoom(a); }, HOLD_MS);
+      }, { passive: true });
+      a.addEventListener("touchmove", ev => {
+        if (held) { ev.preventDefault(); return; }
+        if (Math.hypot(ev.touches[0].clientX - x, ev.touches[0].clientY - y) > 8) clearTimeout(t);
+      }, { passive: false });
+      const end = () => { clearTimeout(t); if (held && zoom) closeZoom(zoom); held = false; };
+      a.addEventListener("touchend", end);
+      a.addEventListener("touchcancel", end);
+      a.addEventListener("contextmenu", ev => ev.preventDefault());
+    } else {
+      a.addEventListener("mouseenter", () => openZoom(a));
+      a.addEventListener("mouseleave", ev => { if (zoom && ev.relatedTarget !== zoom) closeZoom(zoom); });
+    }
   });
   gal.showModal(); gal.scrollTop = 0;
 });
