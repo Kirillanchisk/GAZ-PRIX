@@ -11,12 +11,17 @@ const NOMINATIONS = [
 	{ id: "n1p12", name: "Shadetrower", img: "img/Shadetrower.jpg" }, { id: "n1p14", name: "Снеговик из Сочи", img: "img/Снеговик из Сочи.jpg" },
     { id: "n1p15", name: "Urr Pradod", img: "img/Urr Pradod.jpg" }, { id: "n1p16", name: "Японский Петушара", img: "img/Японский Петушара.jpg" } ] },
 	
-  { id: "n3", title: "Художник года", participants: [
-	{ id: "n3p1", name: "FifFifich", img: "img/FifFifich.jpg" }, { id: "n3p2", name: "Dockronic", img: "img/Dockronic.jpg" }, 
-	{ id: "n3p3", name: "Linestars", img: "img/Linestars.jpg" }, { id: "n3p4", name: "Luchok2334", img: "img/Luchok2334.jpg" }, 
-	{ id: "n3p5", name: "MalinKisel", img: "img/MalinKisel.jpg" }, { id: "n3p6", name: "Packodoo", img: "img/Packodoo.jpg" }, 
-	{ id: "n3p7", name: "Red.vine23", img: "img/Red.vine23.jpg" }, { id: "n3p8", name: "Ray-EMZ", img: "img/Ray-EMZ.jpg" }, 
-	{ id: "n3p9", name: "Rubave2200", img: "" }, { id: "n3p10", name: "Тафф", img: "img/Тафф.jpg" } ] },
+  { id: "n3", title: "Художник года", gallery: true, participants: [
+	{ id: "n3p1", name: "FifFifich", img: "img/FifFifich.jpg", works: ["img/arts/FifFifich1.jpg", "img/arts/FifFifich2.jpg", "img/arts/FifFifich3.jpg", "img/arts/FifFifich4.jpg", "img/arts/FifFifich5.jpg", "img/arts/FifFifich6.jpg"] }, 
+	{ id: "n3p2", name: "Dockronic", img: "img/Dockronic.jpg", works: ["img/arts/Dockronic1.webp", "img/arts/Dockronic2.webp"] }, 
+	{ id: "n3p3", name: "Linestars", img: "img/Linestars.jpg", works: ["img/arts/Linestars1.webp", "img/arts/Linestars2.webp", "img/arts/Linestars3.webp", "img/arts/Linestars4.webp", "img/arts/Linestars5.webp", "img/arts/Linestars6.webp"] }, 
+	{ id: "n3p4", name: "Luchok2334", img: "img/Luchok2334.jpg", works: ["img/arts/Luchok23341.webp", "img/arts/Luchok23342.webp", "img/arts/Luchok23343.webp", "img/arts/Luchok23344.webp", "img/arts/Luchok23345.webp", "img/arts/Luchok23346.webp"] },
+	{ id: "n3p5", name: "MalinKisel", img: "img/MalinKisel.jpg", works: ["img/arts/MalinKisel1.webp", "img/arts/MalinKisel2.webp", "img/arts/MalinKisel3.webp", "img/arts/MalinKisel4.webp"] }, 
+	{ id: "n3p6", name: "Packodoo", img: "img/Packodoo.jpg", works: ["img/arts/Packodoo1.webp", "img/arts/Packodoo2.webp", "img/arts/Packodoo3.webp", "img/arts/Packodoo4.webp", "img/arts/Packodoo5.webp", "img/arts/Packodoo6.webp"] }, 
+	{ id: "n3p7", name: "Red.vine23", img: "img/Red.vine23.jpg", works: ["img/arts/Red.vine231.webp", "img/arts/Red.vine232.webp", "img/arts/Red.vine233.webp", "img/arts/Red.vine234.webp", "img/arts/Red.vine235.webp", "img/arts/Red.vine236.webp"] },
+	{ id: "n3p8", name: "Ray-EMZ", img: "img/Ray-EMZ.jpg", works: ["img/arts/Ray-EMZ1.webp", "img/arts/Ray-EMZ2.webp", "img/arts/Ray-EMZ3.webp", "img/arts/Ray-EMZ4.webp", "img/arts/Ray-EMZ5.webp", "img/arts/Ray-EMZ6.webp"] }, 
+	{ id: "n3p9", name: "Rubave2200", img: "", works: ["img/arts/Rubave22001.webp", "img/arts/Rubave22002.webp", "img/arts/Rubave22003.webp", "img/arts/Rubave22004.webp", "img/arts/Rubave22005.webp", "img/arts/Rubave22006.webp"] }, 
+	{ id: "n3p10", name: "Тафф", img: "img/Тафф.jpg", works: ["img/arts/Тафф1.webp", "img/arts/Тафф2.webp", "img/arts/Тафф3.webp", "img/arts/Тафф4.webp", "img/arts/Тафф5.webp"] } ] },
 	
   { id: "n7", title: "Редактор года", participants: [
     { id: "n7p1", name: "Den4ikGDBS228", img: "img/Den4ikGDBS228.jpg" }, { id: "n7p2", name: "Dmitriy nuclear", img: "img/Dmitriy nuclear.jpg" },
@@ -90,13 +95,15 @@ async function send(votes, cf) {
 
 function card(n, p) {
   const done = isDone(), on = (done ? state.mine : state.sel)[n.id] === p.id;
-  return `<button class="card${on ? " sel" : ""}" data-nom="${n.id}" data-part="${p.id}" aria-pressed="${on}" ${off() ? "disabled" : ""} aria-label="${esc(n.title)}: ${esc(p.name)}">
+  const btn = `<button class="card${on ? " sel" : ""}" data-nom="${n.id}" data-part="${p.id}" aria-pressed="${on}" ${off() ? "disabled" : ""} aria-label="${esc(n.title)}: ${esc(p.name)}">
     <span class="im">${pic(p.img, p.name)}${on ? `<span class="badge">${done ? "выбран" : "выбрать"}</span>` : ""}</span><span class="name">${esc(p.name)}</span></button>`;
+  const works = n.gallery ? `<button class="works" data-nom="${n.id}" data-part="${p.id}" aria-label="Работы ${esc(p.name)}">работы</button>` : "";
+  return `<div class="cw">${btn}${works}</div>`;
 }
 function renderSend() {
   const n = Object.keys(state.sel).length, t = NOMINATIONS.length;
-  $send.innerHTML = isDone() ? `<span>Результат отправлен. Изменить его нельзя.</span>`
-    : state.locked ? `<span>Ты уже голосовал с этого устройства или IP.</span>`
+  $send.innerHTML = isDone() ? `<span>Результат отправлен. Изменить его нельзя</span>`
+    : state.locked ? `<span>Ты уже голосовал с этого устройства или IP</span>`
     : `<span>Выбрано ${n} из ${t}</span><button class="btn" id="sendBtn" ${n < t ? "disabled" : ""}>Отправить результат</button>`;
 }
 function render() {
@@ -117,6 +124,59 @@ $noms.addEventListener("click", e => {
     if (on) c.querySelector(".im").insertAdjacentHTML("beforeend", '<span class="badge">выбран</span>');
   });
   renderSend();
+});
+
+const gal = document.createElement("dialog");
+gal.id = "gal"; gal.setAttribute("aria-labelledby", "gal-t");
+gal.innerHTML = '<div class="gh"><h3 id="gal-t"></h3><button class="btn" id="gal-x">Закрыть</button></div><div class="gb" id="gal-b"></div>';
+document.body.appendChild(gal);
+$("gal-x").onclick = () => gal.close();
+gal.addEventListener("click", e => { if (e.target === gal) gal.close(); });
+
+const ZOOM_W = 2.2, ZOOM_H = 3, ZOOM_MS = 350;
+let zoom = null;
+function dropZoom() { if (zoom) { zoom.remove(); zoom = null; } }
+function closeZoom(z) {
+  if (zoom !== z) return;
+  zoom = null; z.style.pointerEvents = "none";
+  Object.assign(z.style, { left: z.r.left + "px", top: z.r.top + "px", width: z.r.width + "px", height: z.r.height + "px" });
+  setTimeout(() => z.remove(), ZOOM_MS);
+}
+function openZoom(art) {
+  if (zoom) closeZoom(zoom);
+  const im = art.querySelector("img"), r = art.getBoundingClientRect();
+  const ratio = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : r.width / r.height;
+  let w = Math.min(r.width * ZOOM_W, innerWidth * 0.9), h = w / ratio;
+  const maxH = Math.min(r.height * ZOOM_H, innerHeight * 0.85);
+  if (h > maxH) { h = maxH; w = h * ratio; }
+  const z = document.createElement("img");
+  z.className = "zoom"; z.src = im.currentSrc || im.src; z.alt = ""; z.r = r;
+  z.setAttribute("aria-hidden", "true");
+  const put = (x, y, ww, hh) => Object.assign(z.style, { left: x + "px", top: y + "px", width: ww + "px", height: hh + "px" });
+  put(r.left, r.top, r.width, r.height);
+  gal.appendChild(z); zoom = z;
+  void z.offsetWidth;
+  put(Math.min(Math.max(r.left + (r.width - w) / 2, 12), innerWidth - w - 12),
+      Math.min(Math.max(r.top + (r.height - h) / 2, 12), innerHeight - h - 12), w, h);
+  z.onmouseleave = () => closeZoom(z);
+  z.onclick = () => closeZoom(z);
+}
+gal.addEventListener("close", dropZoom);
+gal.addEventListener("scroll", dropZoom);
+
+$noms.addEventListener("click", e => {
+  const w = e.target.closest(".works"); if (!w) return;
+  const p = NOMINATIONS.find(n => n.id === w.dataset.nom).participants.find(x => x.id === w.dataset.part);
+  $("gal-t").textContent = "Работы " + p.name.trim();
+  const list = p.works || [];
+  $("gal-b").innerHTML = list.length
+    ? list.map(src => `<div class="art"><img src="${esc(src)}" alt="" loading="lazy"></div>`).join("")
+    : "<p>Работ пока нет</p>";
+  $("gal-b").querySelectorAll(".art").forEach(a => {
+    a.addEventListener("mouseenter", () => openZoom(a));
+    a.addEventListener("mouseleave", ev => { if (zoom && ev.relatedTarget !== zoom) closeZoom(zoom); });
+  });
+  gal.showModal(); gal.scrollTop = 0;
 });
 
 let tsId = null, cf = "";
