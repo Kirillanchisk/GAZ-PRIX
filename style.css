@@ -109,3 +109,6 @@ dialog{width:min(94vw,460px)}
 #gal .art img{display:block;width:100%;height:100%;object-fit:cover}
 #gal .gb p{grid-column:1/-1;color:var(--s)}
 .zoom{position:fixed;z-index:50;margin:0;object-fit:cover;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
+#gal .art{touch-action:pan-y}
+#gal .art img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media(max-width:480px){.badge{top:auto;bottom:.5rem;left:.5rem}}
