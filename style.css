@@ -89,3 +89,6 @@ dialog{width:min(94vw,460px)}
 @media(max-width:480px){
   .squad{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 }
+.im{background:var(--k)}
+.card{min-width:0}
+.name{width:100%;box-sizing:border-box;overflow-wrap:anywhere}
