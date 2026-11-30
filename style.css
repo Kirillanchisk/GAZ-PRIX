@@ -89,9 +89,9 @@ dialog{width:min(94vw,460px)}
 @media(max-width:480px){
   .squad{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 }
-.im{background:var(--k)}
+.im{background:var(--k);flex:none}
 .card{min-width:0}
-.name{width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.name{width:100%;box-sizing:border-box;overflow-wrap:anywhere;flex:1;display:grid;align-content:center}
 
 .cw{position:relative;display:flex;flex-direction:column;min-width:0}
 .cw>.card{flex:1}
@@ -108,7 +108,8 @@ dialog{width:min(94vw,460px)}
 #gal .art{aspect-ratio:7/4;box-shadow:0 0 0 1px var(--g);background:var(--k)}
 #gal .art img{display:block;width:100%;height:100%;object-fit:cover}
 #gal .gb p{grid-column:1/-1;color:var(--s)}
-.zoom{position:fixed;z-index:50;margin:0;object-fit:cover;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
-#gal .art{touch-action:pan-y}
+.zoom{position:fixed;z-index:50;margin:0;object-fit:cover;cursor:zoom-out;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
+#gal .art{touch-action:pan-y;cursor:zoom-in}
 #gal .art img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 @media(max-width:480px){.badge{top:auto;bottom:.5rem;left:.5rem}}
+
