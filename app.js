@@ -131,11 +131,14 @@ gal.id = "gal"; gal.setAttribute("aria-labelledby", "gal-t");
 gal.innerHTML = '<div class="gh"><h3 id="gal-t"></h3><button class="btn" id="gal-x">Закрыть</button></div><div class="gb" id="gal-b"></div>';
 document.body.appendChild(gal);
 $("gal-x").onclick = () => gal.close();
-gal.addEventListener("click", e => { if (e.target === gal) gal.close(); });
+gal.addEventListener("click", e => {
+  if (e.target === gal) return gal.close();
+  if (zoom && !e.target.closest(".art")) closeZoom(zoom);
+});
 
-const ZOOM_W = 2.2, ZOOM_H = 3, ZOOM_MS = 350, HOLD_MS = 350;
+const ZOOM_W = 2.2, ZOOM_H = 3, ZOOM_MS = 350;
 let zoom = null;
-function dropZoom() { if (zoom) { zoom.remove(); zoom = null; } }
+function dropZoom() { gal.querySelectorAll(".zoom").forEach(z => z.remove()); zoom = null; }
 function closeZoom(z) {
   if (zoom !== z) return;
   zoom = null; z.style.pointerEvents = "none";
@@ -158,7 +161,6 @@ function openZoom(art) {
   void z.offsetWidth;
   put(Math.min(Math.max(r.left + (r.width - w) / 2, 12), innerWidth - w - 12),
       Math.min(Math.max(r.top + (r.height - h) / 2, 12), innerHeight - h - 12), w, h);
-  z.onmouseleave = () => closeZoom(z);
   z.onclick = () => closeZoom(z);
 }
 gal.addEventListener("close", dropZoom);
@@ -172,27 +174,7 @@ $noms.addEventListener("click", e => {
   $("gal-b").innerHTML = list.length
     ? list.map(src => `<div class="art"><img src="${esc(src)}" alt="" loading="lazy"></div>`).join("")
     : "<p>Работ пока нет</p>";
-  const touchMode = matchMedia("(hover:none)").matches;
-  $("gal-b").querySelectorAll(".art").forEach(a => {
-    if (touchMode) {
-      let t = 0, x = 0, y = 0, held = false;
-      a.addEventListener("touchstart", ev => {
-        x = ev.touches[0].clientX; y = ev.touches[0].clientY; held = false;
-        clearTimeout(t); t = setTimeout(() => { held = true; openZoom(a); }, HOLD_MS);
-      }, { passive: true });
-      a.addEventListener("touchmove", ev => {
-        if (held) { ev.preventDefault(); return; }
-        if (Math.hypot(ev.touches[0].clientX - x, ev.touches[0].clientY - y) > 8) clearTimeout(t);
-      }, { passive: false });
-      const end = () => { clearTimeout(t); if (held && zoom) closeZoom(zoom); held = false; };
-      a.addEventListener("touchend", end);
-      a.addEventListener("touchcancel", end);
-      a.addEventListener("contextmenu", ev => ev.preventDefault());
-    } else {
-      a.addEventListener("mouseenter", () => openZoom(a));
-      a.addEventListener("mouseleave", ev => { if (zoom && ev.relatedTarget !== zoom) closeZoom(zoom); });
-    }
-  });
+  $("gal-b").querySelectorAll(".art").forEach(a => a.addEventListener("click", () => openZoom(a)));
   gal.showModal(); gal.scrollTop = 0;
 });
 
