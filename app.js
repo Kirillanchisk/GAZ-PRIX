@@ -49,11 +49,14 @@ const NOMINATIONS = [
 ];
 
 const SQUAD = [
+  { name: "Albertlolll", desc: "Шут сквада", img: "img/Albertlolll.jpg" },
+  { name: "Blo0db4thhhh", desc: "Chill сквада", img: "img/Blo0db4thhhh.jpg" },
   { name: "D-lerts", desc: "Гунер сквада", img: "img/D-lerts.jpg" },
   { name: "Dockronic", desc: "Основатель сквада", img: "img/Dockronic.jpg" },
   { name: "KIRILLANCHISK", desc: "Лицо сквада", img: "img/KIRILLANCHISK.jpg" },
   { name: "MalinKisel", desc: "Дизайнер сквада", img: "img/MalinKisel.jpg" },
   { name: "Пашанатр3000", desc: "Мозг сквада", img: "img/Пашанатр3000.jpg" },
+  { name: "ScHiZoOnY", desc: "Супортер сквада", img: "img/ScHiZoOnY.jpg" },
   { name: "Urr Pradod", desc: "Аурафармер сквада", img: "img/Urr Pradod.jpg" },
 ];
 
