@@ -13,7 +13,7 @@ const NOMINATIONS = [
 	
   { id: "n3", title: "Художник года", gallery: true, participants: [
 	{ id: "n3p1", name: "FifFifich", img: "img/FifFifich.jpg", works: ["img/arts/FifFifich1.jpg", "img/arts/FifFifich2.jpg", "img/arts/FifFifich3.jpg", "img/arts/FifFifich4.jpg", "img/arts/FifFifich5.jpg", "img/arts/FifFifich6.jpg"] }, 
-	{ id: "n3p2", name: "Dockronic", img: "img/Dockronic.jpg", works: ["img/arts/Dockronic1.webp", "img/arts/Dockronic2.webp"] }, 
+	{ id: "n3p2", name: "Dockronic", img: "img/Dockronic.jpg", works: ["img/arts/Dockronic1.webp", "img/arts/Dockronic2.webp", "img/arts/Dockronic3.jpg", "img/arts/Dockronic4.jpg", "img/arts/Dockronic5.jpg", "img/arts/Dockronic6.jpg"] }, 
 	{ id: "n3p3", name: "Linestars", img: "img/Linestars.jpg", works: ["img/arts/Linestars1.webp", "img/arts/Linestars2.webp", "img/arts/Linestars3.webp", "img/arts/Linestars4.webp", "img/arts/Linestars5.webp", "img/arts/Linestars6.webp"] }, 
 	{ id: "n3p4", name: "Luchok2334", img: "img/Luchok2334.jpg", works: ["img/arts/Luchok23341.webp", "img/arts/Luchok23342.webp", "img/arts/Luchok23343.webp", "img/arts/Luchok23344.webp", "img/arts/Luchok23345.webp", "img/arts/Luchok23346.webp"] },
 	{ id: "n3p5", name: "MalinKisel", img: "img/MalinKisel.jpg", works: ["img/arts/MalinKisel1.webp", "img/arts/MalinKisel2.webp", "img/arts/MalinKisel3.webp", "img/arts/MalinKisel4.webp"] },
