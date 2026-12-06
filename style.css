@@ -113,3 +113,7 @@ dialog{width:min(94vw,460px)}
 #gal .art img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 @media(max-width:480px){.badge{top:auto;bottom:.5rem;left:.5rem}}
 
+.about{display:flow-root}
+.cup{float:right;width:clamp(70px,14vw,130px);height:auto;margin:.2rem 0 .8rem 1.5rem;pointer-events:none;user-select:none;-webkit-user-drag:none;
+filter:saturate(.3) contrast(1.1) brightness(.88) drop-shadow(0 0 24px rgba(229,228,226,.14));animation:cup 10s ease-in-out infinite}
+@keyframes cup{50%{translate:0 -10px;rotate:3deg}}
